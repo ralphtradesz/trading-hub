@@ -123,6 +123,33 @@ public class RangoPromedio : Indicator
 Claude también escribe indicadores: pedíselo en el panel de Backtesting y los deja en esta carpeta (ver
 [Claude](asistente-claude.md)).
 
+## Ejemplo: menciones por día (AssetFeed)
+
+[`examples/Indicadores/AssetFeedMenciones.cs`](../examples/Indicadores/AssetFeedMenciones.cs) dibuja, en un panel debajo del
+gráfico **diario**, cuántas publicaciones hablaron de la cripto o la acción cada día, según la
+[API de AssetFeed](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=trading-hub).
+No viene activado: copiá el archivo en tu carpeta `Indicadores` y aparece en «Mis indicadores».
+
+La clave se lee de la variable de entorno `ASSETFEED_API_KEY`, que tiene que existir antes de abrir Trading Hub:
+
+```bash
+# macOS (dura hasta reiniciar la Mac)
+launchctl setenv ASSETFEED_API_KEY "tu_clave"
+# Windows
+setx ASSETFEED_API_KEY "tu_clave"
+```
+
+- **Días de historia** viene en 7. Si tu clave incluye más, podés poner 14, 30, 90, 180 o 365 (la API también acepta 3).
+- Si la clave no sirve, no incluye esos días o no le quedan pedidos, el panel lo dice.
+- Cada activo se pide una vez por día.
+- Muestra los días que devuelve la API. Los datos llegan con atraso, así que las velas más nuevas pueden quedar
+  vacías; un día sin dato no se dibuja como cero.
+- Toma el activo del gráfico en Binance, Bybit y Alpaca. En otros mercados, completá **Clase** y **Activo** en la
+  configuración. Los futuros de CME no tienen menciones.
+- En los gráficos de acciones no hay velas de fin de semana, así que esos días no se ven.
+- Al usarlo, el ticker y tu clave se envían a `api.assetfeed.com`. Los números son publicaciones contadas, no un precio
+  ni una señal de compra o venta.
+
 ## DLLs extra
 
 Si tenés indicadores ya compilados en una DLL (clases que heredan de `TradingHub.Indicators.Indicator`), copiala en
